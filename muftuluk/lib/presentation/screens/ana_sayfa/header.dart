@@ -9,35 +9,23 @@ class AnaSayfaHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final lang = Provider.of<LanguageProvider>(context).localizations;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // 🔹 Konum & Ayarlar
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
+    // Tema uyumlu mavi renk
+    final accentColor = isDark ? const Color(0xFF4ECDC4) : const Color(0xFF2B8A7E);
+
+    return Container(
+      color: isDark ? const Color(0xFF1A1A1A) : const Color(0xFFF5F5F5),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Üst kısım - Konum ve Ayarlar
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.location_on,
-                    color: theme.iconTheme.color?.withOpacity(0.7),
-                    size: 18,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    "${lang.translate("location")}: İzmit",
-                    style: TextStyle(
-                      color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
               Row(
                 children: [
                   IconButton(
@@ -51,84 +39,95 @@ class AnaSayfaHeader extends StatelessWidget {
                     },
                     icon: Icon(
                       Icons.settings,
-                      color: theme.iconTheme.color?.withOpacity(0.7),
+                      color: isDark ? Colors.white70 : Colors.black54,
+                      size: 20,
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              const HaritaScreen(), // ✅ Harita sayfasına git
-                        ),
-                      );
-                    },
-                    child: Text(
-                      lang.translate("map_view"),
-                      style: TextStyle(
-                        color: theme.colorScheme.secondary,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
+                  const SizedBox(width: 4),
+                  Text(
+                    "${lang.translate("location")}: İzmit",
+                    style: TextStyle(
+                      color: isDark ? Colors.white70 : Colors.black54,
+                      fontSize: 14,
                     ),
                   ),
                 ],
               ),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const HaritaScreen(),
+                    ),
+                  );
+                },
+                child: Text(
+                  lang.translate("map_view"),
+                  style: TextStyle(
+                    color: accentColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
             ],
           ),
-        ),
 
-        const SizedBox(height: 12),
+          const SizedBox(height: 20),
 
-        // 🔹 Başlık
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text(
+          // Başlık
+          Text(
             lang.translate("nearby_mosques"),
-            style: theme.textTheme.bodyLarge?.copyWith(
-              fontSize: 20,
+            style: TextStyle(
+              color: isDark ? Colors.white : Colors.black,
+              fontSize: 28,
               fontWeight: FontWeight.bold,
             ),
           ),
-        ),
 
-        const SizedBox(height: 16),
+          const SizedBox(height: 20),
 
-        // 🔹 Filtrele & Sırala
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
+          // Filtrele ve Sıralama
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: theme.colorScheme.secondary),
-                  foregroundColor: theme.colorScheme.secondary,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(
+                  border: Border.all(color: accentColor),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                onPressed: () {
-                  // Filtrele işlemi
-                },
-                icon: const Icon(Icons.filter_list, size: 18),
-                label: Text(lang.translate("filter")),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.filter_list,
+                      color: accentColor,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      lang.translate("filter"),
+                      style: TextStyle(
+                        color: accentColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               Text(
                 "${lang.translate("sort")}: ${lang.translate("nearest")}",
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
+                style: TextStyle(
+                  color: isDark ? Colors.white70 : Colors.black54,
                   fontSize: 14,
                 ),
               ),
             ],
           ),
-        ),
-
-        const SizedBox(height: 12),
-      ],
+        ],
+      ),
     );
   }
 }

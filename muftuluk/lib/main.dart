@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/providers/theme_provider.dart';
 import 'core/providers/language_provider.dart';
 import 'core/theme/app_theme.dart';
-import 'presentation/screens/ana_sayfa/home_screen.dart';
+import 'presentation/screens/splash/giris_ekrani.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeProvider.themeMode,
-      home: const AnaSayfaScreen(),
+      home: const GirisEkrani(),
     );
   }
 }

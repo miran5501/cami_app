@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const String baseUrl = "https://b99d408449c1.ngrok-free.app/api";
+  static const String baseUrl = "http://localhost:8080/api";
 
   // Endpointler
   static const String kartlar = "$baseUrl/mekan/kartlar";
